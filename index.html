@@ -70,6 +70,30 @@ h1{text-wrap:balance}p,li{text-wrap:pretty}
 .tags{display:flex;flex-wrap:wrap;gap:6px;transform:translateZ(22px)}
 .tags span{font-size:13px;padding:3px 11px;border-radius:99px;background:#ffffff0f;color:#d6d2f0}
 .card .st{font-size:13px;font-weight:600;color:var(--h,var(--a))}
+/* featured project + lightbox */
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr;gap:34px;padding:18px;align-items:center}
+.feat .shotwrap{position:relative;transform:translateZ(20px)}
+.feat .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff;aspect-ratio:1400/752;box-shadow:0 24px 50px -24px #000}
+.feat .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s,transform .9s var(--e)}
+.feat .shot:hover img{transform:scale(1.035)}
+.feat .shot::after{content:"View larger";position:absolute;right:12px;top:12px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:#0c0a1dcc;color:#fff;opacity:0;transition:opacity .3s}
+.feat .shotwrap:hover .shot::after,.feat .shot:focus-visible::after{opacity:1}
+.feat .dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 12px;border-radius:99px;background:#0c0a1dd9}
+.feat .dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#ffffff55;cursor:pointer;transition:width .35s var(--e),background .3s}
+.feat .dots button[aria-current=true]{width:24px;background:var(--h)}
+.feat .body{display:flex;flex-direction:column;gap:12px;padding:8px 14px 8px 0}
+.feat h3{font-size:clamp(1.7rem,3vw,2.3rem)}.feat p{flex:none;font-size:17px}
+.feat .row{margin-top:10px;gap:10px;transform:translateZ(22px)}
+#lb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px 76px;background:#070613d9;backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#lb.open{opacity:1;visibility:visible}
+#lb figure{margin:0;max-width:1200px;transform:scale(.93);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+#lb.open figure{transform:none}
+#lb img{display:block;max-width:100%;max-height:76vh;margin:0 auto;border-radius:14px;box-shadow:0 30px 80px #000c;transition:opacity .25s}
+#lb figcaption{text-align:center;color:#d6d2f0;margin-top:16px;font-size:15px}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#15122ee6;color:var(--ink);font-size:24px;line-height:1;cursor:pointer;transition:border-color .2s,transform .3s}
+#lb button:hover{border-color:var(--b);transform:scale(1.08)}
+#lb .lbx{right:20px;top:20px}#lb .lbp{left:20px;top:50%;margin-top:-24px}#lb .lbn{right:20px;top:50%;margin-top:-24px}
+@media(max-width:820px){.card.feat{grid-template-columns:1fr;gap:18px;padding:14px}.feat .body{padding:4px 6px 8px}#lb{padding:70px 14px 90px}#lb .lbp,#lb .lbn{top:auto;bottom:24px;margin:0}#lb .lbp{left:calc(50% - 60px)}#lb .lbn{right:calc(50% - 60px)}}
 /* skills */
 #skills{position:relative}
 #skills::before{content:"";position:absolute;inset:60px 0 0;background:radial-gradient(600px 400px at 25% 55%,#7cf0d014,transparent 70%),radial-gradient(500px 380px at 85% 40%,#ff6fb514,transparent 70%);pointer-events:none}
@@ -214,12 +238,17 @@ nav.open #menu{opacity:1;visibility:visible;transform:none}
   <h2>Selected projects</h2>
   <p class="lead">Client products, research tools and engineering experiments.</p>
   <div class="grid">
+    <div class="card feat" style="--h:#ff6fb5">
+      <div class="shotwrap"><button type="button" class="shot" id="hkopen" aria-label="Open Herakoi Web screenshots"><img id="hk" src="assets/herakoi-2.jpg" alt="Herakoi Web tracking a hand over the colour wheel" width="1400" height="752"></button><div class="dots" id="hkdots"></div></div>
+      <div class="body"><span class="st">INFN, open source</span><h3>Herakoi Web</h3><p>Point your index finger at the webcam and hear the colour under it. Hue becomes pitch and brightness becomes volume, so scientific images and data can be explored by sound. Built at INFN for visually impaired researchers.</p><div class="tags"><span>React.js</span><span>MediaPipe Hands</span><span>Tone.js</span><span>Material UI</span></div><div class="row"><a class="btn go" href="https://github.com/muswarali/herakoi-web" target="_blank" rel="noopener">View on GitHub</a><button type="button" class="btn" id="hkmore">See screenshots</button></div></div>
+    </div>
     <div class="card" style="--h:#7cf0d0"><span class="st">Client product, final testing</span><h3>AgriGrow</h3><p>Bookkeeping for agricultural landowners. Land, farmers, crops, crop cycles, harvest, expenses, reports, and backup and restore.</p><div class="tags"><span>Flutter</span><span>Dart</span><span>8 modules</span></div></div>
     <div class="card" style="--h:#ffd36e"><span class="st">Client product, in development</span><h3>FuelFlow</h3><p>Back office for fuel stations. Employees, stock, fuel rates, bank accounts and cash flow, and daily sales.</p><div class="tags"><span>Flutter</span><span>Dart</span><span>5 modules</span></div></div>
-    <a class="card" style="--h:#ff6fb5" href="https://github.com/muswarali/herakoi-web" target="_blank" rel="noopener"><span class="st">INFN, open source</span><h3>Herakoi Web</h3><p>Move a finger over an astronomical image and hear it. Hue becomes pitch, brightness becomes volume.</p><div class="tags"><span>React.js</span><span>MediaPipe</span><span>Tone.js</span></div></a>
+    
     <div class="card" style="--h:#7cf0d0"><span class="st">Client project</span><h3>Smart mirror</h3><p>Phone notifications appear on a mirror and in an Android app at the same time, synced in real time.</p><div class="tags"><span>Java</span><span>JavaScript</span><span>Firebase</span></div></div>
     <a class="card" style="--h:#ffd36e" href="https://github.com/muswarali/inventorymanager" target="_blank" rel="noopener"><span class="st">Open source</span><h3>Inventory Manager</h3><p>Java desktop CRUD app built test-first with 100% coverage, CI on GitHub Actions and MongoDB in Docker.</p><div class="tags"><span>Java</span><span>JUnit</span><span>Docker</span></div></a>
     <div class="card" style="--h:#ff6fb5"><span class="st">Published, IRCoBMCT 2020</span><h3>Drowsiness detection</h3><p>A headless Raspberry Pi system that tracks 32 facial landmarks and sounds a buzzer when a driver gets sleepy.</p><div class="tags"><span>Python</span><span>Computer vision</span><span>Raspberry Pi</span></div></div>
+    <div class="card" style="--h:#8fa8ff"><span class="st">University project</span><h3>Security assessment</h3><p>Network scanning with Nmap and SQL injection testing of web apps, finished with reports and fixes.</p><div class="tags"><span>Nmap</span><span>SQL injection</span><span>VAPT</span></div></div>
   </div>
 </div></section>
 
@@ -350,8 +379,30 @@ document.addEventListener('click',e=>{const el=tgt(e);
 addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 addEventListener('scroll',()=>{if(!mob()&&tip.classList.contains('show'))hide()},{passive:true})})();
 
+/* Herakoi gallery + lightbox */
+(()=>{const S=[['assets/herakoi-1.jpg','The Herakoi interface: upload an image, start the audio engine, then point.'],['assets/herakoi-2.jpg','Hand tracking over the colour wheel: the hue under your finger sets the pitch.'],['assets/herakoi-3.jpg','Hand landmarks follow your movement in real time through the webcam.'],['assets/herakoi-4.jpg','Pitch Advisor and Pitch Addon sliders reshape the sound.']];
+S.forEach(x=>{new Image().src=x[0]});
+const img=document.getElementById('hk'),dots=document.getElementById('hkdots'),wrap=img.closest('.shotwrap');let i=1,paused=false,lbOpen=false;
+S.forEach((x,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Screenshot '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)});
+const lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Herakoi Web screenshots');
+lb.innerHTML='<button class="lbx" type="button" aria-label="Close">×</button><button class="lbp" type="button" aria-label="Previous screenshot">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lbn" type="button" aria-label="Next screenshot">›</button>';document.body.appendChild(lb);
+const L=lb.querySelector('img'),C=lb.querySelector('figcaption');
+function mark(){[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i))}
+function go(k){i=(k+S.length)%S.length;mark();img.style.opacity=0;L.style.opacity=0;setTimeout(()=>{img.src=S[i][0];img.alt=S[i][1];L.src=S[i][0];L.alt=S[i][1];C.textContent=S[i][1];img.style.opacity=1;L.style.opacity=1},220)}
+function open(){lbOpen=true;L.src=S[i][0];L.alt=S[i][1];C.textContent=S[i][1];lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.lbx').focus()}
+function close(){lbOpen=false;lb.classList.remove('open');document.body.style.overflow='';document.getElementById('hkopen').focus()}
+document.getElementById('hkopen').onclick=open;document.getElementById('hkmore').onclick=open;
+lb.querySelector('.lbx').onclick=close;lb.querySelector('.lbp').onclick=()=>go(i-1);lb.querySelector('.lbn').onclick=()=>go(i+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lbOpen)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+wrap.addEventListener('pointerenter',()=>paused=true);wrap.addEventListener('pointerleave',()=>paused=false);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(wrap);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused&&!lbOpen&&vis&&!document.hidden)go(i+1)},4500);
+mark()})();
+
 /* card tilt */
-if(!reduce&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.cat').forEach(c=>{
+if(!reduce&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.card:not(.feat),.cat').forEach(c=>{
   c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
     c.style.transform=`rotateX(${(.5-y)*12}deg) rotateY(${(x-.5)*14}deg) translateZ(8px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
   c.addEventListener('pointerleave',()=>c.style.transform='')});
